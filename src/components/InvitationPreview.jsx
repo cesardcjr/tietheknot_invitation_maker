@@ -58,6 +58,7 @@ export default function InvitationPreview({ design, event, children, preview = f
   const assets = design?.assets || {};
   const sections = design?.sections || {};
   const typography = (key) => textStyle(sections.typography?.[key]);
+  const giftImages = [assets.giftImage1, assets.giftImage2, assets.giftImage3].filter((image) => image?.secureUrl);
   const ladies = assets.womenDressImages ?? (assets.womenDressImage ? [assets.womenDressImage] : []);
   const gentlemen = assets.menDressImages ?? (assets.menDressImage ? [assets.menDressImage] : []);
   const videoUrl = youtubeEmbedUrl(content.youtubeUrl);
@@ -183,6 +184,13 @@ export default function InvitationPreview({ design, event, children, preview = f
           </article>)}
         </div>
         {content.dressGeneralNotes?.trim() && <p className="dress-general-notes" style={typography("dressGeneralNotes")}>{content.dressGeneralNotes}</p>}
+        {(content.giftGuideText?.trim() || giftImages.length > 0) && <section className="gift-guide">
+          <h3>{content.giftGuideTitle?.trim() || "Gift Guide"}</h3>
+          {content.giftGuideText && <p>{content.giftGuideText}</p>}
+          {giftImages.length > 0 && <div className="gift-guide-images">{giftImages.map((image, index) =>
+            <img key={index} src={image.secureUrl} alt={image.alt || "Gift guide photo " + (index + 1)} loading="lazy" />
+          )}</div>}
+        </section>}
       </div></section>
 
       {content.showSeating !== false && <section className="story-section seating-notice"><div className="section-inner">
