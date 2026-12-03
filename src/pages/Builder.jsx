@@ -19,6 +19,7 @@ const DEFAULT_DESIGN = {
     ceremonyVenue: "", ceremonyAddress: "", ceremonyTime: "",
     receptionVenue: "", receptionAddress: "", receptionTime: "",
     venue: "", address: "", dressCode: "",
+    giftGuideTitle: "Gift Guide", giftGuideText: "",
     dressCodeMen: "Formal attire", dressCodeWomen: "Formal attire",
     menColors: ["#1f332b", "#c8b38b"], womenColors: ["#d9b7ad", "#a9bcae"],
     entourageNote: "", contactMessage: "",
@@ -368,6 +369,13 @@ export default function Builder({ session, onLogout }) {
         <PaletteEditor label="Suggested colors" colors={design.content[key + "Colors"]} onChange={(colors) => setContent(key + "Colors", colors)} />
         {galleryField(key + "DressImages", label)}
       </div>)}
+      <div className="form-section"><h3>Gift Guide</h3>
+        <label>Title<input maxLength={160} value={design.content.giftGuideTitle} placeholder="Gift Guide"
+          onChange={(event) => setContent("giftGuideTitle", event.target.value)} /></label>
+        <label>Gift guide information<textarea rows={4} maxLength={2000} value={design.content.giftGuideText}
+          onChange={(event) => setContent("giftGuideText", event.target.value)} /></label>
+        {[1, 2, 3].map((number) => <div key={number}>{imageField("giftImage" + number, "Optional gift photo " + number)}</div>)}
+      </div>
     </>;
     if (designSection === "rsvp") return <>
       <div className="form-section"><h3>RSVP form</h3>

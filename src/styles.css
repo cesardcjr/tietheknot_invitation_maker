@@ -472,3 +472,8 @@ input[type="range"] { min-height: 38px; border: 0; padding: 0; accent-color: var
 .rsvp-guest-dialog { width: min(calc(100% - 2rem), 28rem); border: 1px solid #deded7; border-radius: .75rem; padding: 1.25rem; }
 .rsvp-guest-dialog::backdrop { background: #17261d77; }
 .rsvp-form .response-options { margin-block: .75rem; }
+
+.gift-guide { margin: 2rem auto 0; text-align: center; overflow-wrap: anywhere; }
+.gift-guide p { white-space: pre-line; }
+.gift-guide-images { display: flex; justify-content: center; align-items: center; gap: .75rem; margin: 1rem auto; }
+.gift-guide-images img { width: calc((100% - 1.5rem) / 3); max-width: 18rem; height: auto; object-fit: contain; }
