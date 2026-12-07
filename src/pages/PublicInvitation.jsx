@@ -4,7 +4,7 @@ import { RsvpTitle, RsvpSubmit } from "../components/RsvpCopy";
 import { publicInvitation, sharedInvitation } from "../api";
 
 const responseCopy = {
-  Accepted: "See you!",
+  Accepted: "We have reserved 1 seat for you. See you at the wedding!",
   Declined: "We understand, thank you for responding!",
 };
 

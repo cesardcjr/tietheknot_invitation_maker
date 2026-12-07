@@ -8,20 +8,20 @@ function FontSelect({ label, value, onChange, allowDefault = false }) {
   </select></label>;
 }
 
-export function TypographyControls({ label, value = {}, onChange }) {
+export function TypographyControls({ label, value = {}, onChange, maxFontSize = 80 }) {
   return <details className="typography-details">
     <summary aria-label={label + " text style"}>Text style <span>{label}</span></summary>
     <div className="typography-controls">
     <FontSelect label="Font style" value={value.fontFamily || ""} allowDefault
       onChange={(fontFamily) => onChange({ ...value, fontFamily: fontFamily || undefined })} />
-    <label>Font size (px)<input type="number" min={12} max={80} placeholder="Default"
+    <label>Font size (px)<input type="number" min={12} max={maxFontSize} placeholder="Default"
       value={value.fontSize ?? ""} onChange={(event) => {
         const size = event.target.valueAsNumber;
         onChange({ ...value, fontSize: Number.isFinite(size) ? size : undefined });
       }} onBlur={(event) => {
         const size = event.target.valueAsNumber;
-        if (Number.isFinite(size) && (size < 12 || size > 80)) {
-          onChange({ ...value, fontSize: Math.min(80, Math.max(12, size)) });
+        if (Number.isFinite(size) && (size < 12 || size > maxFontSize)) {
+          onChange({ ...value, fontSize: Math.min(maxFontSize, Math.max(12, size)) });
         }
       }} /></label>
     <label>Text color<input type="color" value={value.textColor || "#24342d"} onChange={(event) => onChange({ ...value, textColor: event.target.value })} /></label>
@@ -65,7 +65,7 @@ export function CarouselUploadField({ images = [], busy, disabled, onUpload, onR
   </div>;
 }
 
-export function SectionStyleControls({ value, onChange }) {
+export function SectionStyleControls({ value, onChange, maxFontSize = 120 }) {
   const current = value || {};
   const set = (field, next) => onChange({ ...current, [field]: next });
   return (
@@ -74,7 +74,7 @@ export function SectionStyleControls({ value, onChange }) {
       <FontSelect label="Default font" value={current.fontFamily || "classic"} onChange={(value) => set("fontFamily", value)} />
       <label className="range-field"><span>Image opacity <output>{Math.round((current.imageOpacity ?? .72) * 100)}%</output></span><input type="range" min="0" max="1" step="0.05" value={current.imageOpacity ?? .72} onChange={(e) => set("imageOpacity", Number(e.target.value))} /></label>
       <label className="range-field"><span>Background opacity <output>{Math.round((current.backgroundOpacity ?? 1) * 100)}%</output></span><input type="range" min="0" max="1" step="0.05" value={current.backgroundOpacity ?? 1} onChange={(e) => set("backgroundOpacity", Number(e.target.value))} /></label>
-      <label className="range-field full"><span>Default heading size <output>{current.fontSize || 48}px</output></span><input type="range" min="24" max="120" step="2" value={current.fontSize || 48} onChange={(e) => set("fontSize", Number(e.target.value))} /></label>
+      <label className="range-field full"><span>Default heading size <output>{current.fontSize || 48}px</output></span><input type="range" min="24" max={maxFontSize} step="2" value={Math.min(maxFontSize, current.fontSize || 48)} onChange={(e) => set("fontSize", Number(e.target.value))} /></label>
     </div>
   );
 }

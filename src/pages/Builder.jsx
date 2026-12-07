@@ -119,7 +119,9 @@ export default function Builder({ session, onLogout }) {
       const saved = mergeDesign(response.data);
       setDesign(saved); setData((current) => ({ ...current, design: saved }));
       await cleanUpImages();
-      setNotice({ type: "success", text: "Invitation draft saved." });
+      setNotice({ type: "success", text: saved.published
+        ? "Invitation draft saved. Choose Publish updates to show these changes to guests."
+        : "Invitation draft saved." });
       return saved;
     } catch (err) { setNotice({ type: "error", text: friendlyError(err) }); }
     finally { setBusy(""); }
@@ -212,7 +214,7 @@ export default function Builder({ session, onLogout }) {
   };
   const pageTitle = active === "design" ? "Invitation Design" : active === "guests" ? "Guest RSVP" : "Publishing";
   const imageField = (assetKey, label) => <ImageUploadField id={"upload-" + assetKey} label={label} asset={design.assets?.[assetKey]} busy={busy === "upload-" + assetKey} disabled={Boolean(busy)} onUpload={(event) => uploadAsset(assetKey, label, event)} onRemove={() => removeAsset(assetKey)} />;
-  const typographyField = (key, label) => <TypographyControls key={key} label={label}
+  const typographyField = (key, label, maxFontSize = 80) => <TypographyControls key={key} label={label} maxFontSize={maxFontSize}
     value={design.sections.typography?.[key]}
     onChange={(value) => setDesign((current) => ({
       ...current,
@@ -287,7 +289,7 @@ export default function Builder({ session, onLogout }) {
   };
 
 
-  const textField = (key, label, { placeholder, maxLength = 160, rows, type = "text" } = {}) => {
+  const textField = (key, label, { placeholder, maxLength = 160, rows, type = "text", maxFontSize = 80 } = {}) => {
     const props = {
       value: design.content[key] || "",
       placeholder, maxLength,
@@ -295,13 +297,13 @@ export default function Builder({ session, onLogout }) {
     };
     return <div className="styled-field">
       <label>{label}{rows ? <textarea rows={rows} {...props} /> : <input type={type} {...props} />}</label>
-      {typographyField(key, label)}
+      {typographyField(key, label, maxFontSize)}
     </div>;
   };
 
   const pageAppearance = (key, children) => <details className="form-section page-appearance">
     <summary>Page appearance</summary>
-    <SectionStyleControls value={design.sections[key]} onChange={(value) => setSectionStyle(key, value)} />
+    <SectionStyleControls value={design.sections[key]} maxFontSize={key === "cover" ? 150 : 120} onChange={(value) => setSectionStyle(key, value)} />
     {children}
   </details>;
 
@@ -309,12 +311,12 @@ export default function Builder({ session, onLogout }) {
     if (designSection === "cover") return <>
       <div className="form-section">
         <h3>Cover text</h3>
-        {textField("coupleNames", "Couple names")}
-        {textField("headline", "Headline", { maxLength: 200 })}
-        {textField("coverDateText", "Cover date", { placeholder: "Uses the Planner wedding date" })}
+        {textField("coupleNames", "Couple names", { maxFontSize: 150 })}
+        {textField("headline", "Headline", { maxLength: 200, maxFontSize: 150 })}
+        {textField("coverDateText", "Cover date", { placeholder: "Uses the Planner wedding date", maxFontSize: 150 })}
         <p className="field-hint">Leave the cover date blank to use the Planner date. The countdown always uses the Planner event.</p>
-        {textField("coverMonogram", "Cover monogram", { placeholder: "TTK", maxLength: 12 })}
-        {typographyField("coverScrollCue", "Scroll prompt")}
+        {textField("coverMonogram", "Cover monogram", { placeholder: "TTK", maxLength: 12, maxFontSize: 150 })}
+        {typographyField("coverScrollCue", "Scroll prompt", 150)}
       </div>
       <div className="form-section">
         <h3>Cover media</h3>
